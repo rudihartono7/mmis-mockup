@@ -900,7 +900,7 @@ const ServiceRequestsPage = () => {
                   <div><span className="font-medium">Requested By:</span> {selectedServiceRequest.requested_by}</div>
                   <div><span className="font-medium">Contact:</span> {selectedServiceRequest.requester_contact || 'N/A'}</div>
                   <div><span className="font-medium">Requested Date:</span> {formatDateTime(selectedServiceRequest.requested_date)}</div>
-                  <div><span className="font-medium">Required Date:</span> {formatDateTime(selectedServiceRequest.required_date)}</div>
+                  <div><span className="font-medium">Required Date:</span> {formatDateTime(selectedServiceRequest.required_date || '')}</div>
                   <div><span className="font-medium">Assigned To:</span> {selectedServiceRequest.assigned_to || 'Not Assigned'}</div>
                 </div>
               </div>
@@ -908,13 +908,13 @@ const ServiceRequestsPage = () => {
               <div>
                 <h4 className="font-semibold text-gray-900 mb-3">Dates & Costs</h4>
                 <div className="space-y-2 text-sm">
-                  <div><span className="font-medium">Approved Date:</span> {formatDateTime(selectedServiceRequest.approved_date)}</div>
+                  <div><span className="font-medium">Approved Date:</span> {formatDateTime(selectedServiceRequest.approved_date || '')}</div>
                   <div><span className="font-medium">Approved By:</span> {selectedServiceRequest.approved_by || 'N/A'}</div>
-                  <div><span className="font-medium">Assigned Date:</span> {formatDateTime(selectedServiceRequest.assigned_date)}</div>
-                  <div><span className="font-medium">Work Started:</span> {formatDateTime(selectedServiceRequest.work_started_date)}</div>
-                  <div><span className="font-medium">Completed Date:</span> {formatDateTime(selectedServiceRequest.completed_date)}</div>
-                  <div><span className="font-medium">Estimated Cost:</span> {formatCurrency(selectedServiceRequest.estimated_cost)}</div>
-                  <div><span className="font-medium">Actual Cost:</span> {formatCurrency(selectedServiceRequest.actual_cost)}</div>
+                  <div><span className="font-medium">Assigned Date:</span> {formatDateTime(selectedServiceRequest.assigned_date || '')}</div>
+                  <div><span className="font-medium">Work Started:</span> {formatDateTime(selectedServiceRequest.work_started_date || '')}</div>
+                  <div><span className="font-medium">Completed Date:</span> {formatDateTime(selectedServiceRequest.completed_date || '')}</div>
+                  <div><span className="font-medium">Estimated Cost:</span> {formatCurrency(selectedServiceRequest.estimated_cost || 0)}</div>
+                  <div><span className="font-medium">Actual Cost:</span> {formatCurrency(selectedServiceRequest.actual_cost || 0)}</div>
                   <div><span className="font-medium">Estimated Hours:</span> {selectedServiceRequest.estimated_hours || 'N/A'}</div>
                   <div><span className="font-medium">Actual Hours:</span> {selectedServiceRequest.actual_hours || 'N/A'}</div>
                 </div>

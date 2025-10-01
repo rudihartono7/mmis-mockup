@@ -281,7 +281,7 @@ const JobPlansPage = () => {
         created_by: 'current_user',
         modified_date: new Date().toISOString().split('T')[0],
         modified_by: 'current_user',
-        total_estimated_hours: createForm.tasks.reduce((sum, task) => sum + (parseFloat(task.estimated_hours) || 0), 0),
+        total_estimated_hours: createForm.tasks.reduce((sum, task) => sum + (Number(task.estimated_hours) || 0), 0),
         task_count: createForm.tasks.length,
         material_count: createForm.materials.filter(m => m.item_id).length,
         tool_count: createForm.tools.filter(t => t.tool_id).length,

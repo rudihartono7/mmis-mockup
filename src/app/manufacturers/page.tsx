@@ -21,7 +21,7 @@ import {
   GlobeAltIcon,
   UserIcon,
   CalendarIcon,
-  DocumentTextIcon
+  DocumentTextIcon,
 } from '@heroicons/react/24/outline';
 
 // Interfaces
@@ -407,17 +407,17 @@ const ManufacturersPage: React.FC = () => {
     });
   };
 
-  const getRatingStars = (rating: number) => {
-    const stars = [];
-    for (let i = 1; i <= 5; i++) {
-      stars.push(
-        <span key={i} className={`text-sm ${i <= rating ? 'text-yellow-400' : 'text-gray-300'}`}>
-          ★
-        </span>
-      );
-    }
-    return stars;
+  const getRatingStars = (rating: number): React.ReactNode[] => {
+    return Array.from({ length: 5 }, (_, i) => (
+      <span
+        key={i + 1}
+        className={`text-sm ${i + 1 <= rating ? "text-yellow-400" : "text-gray-300"}`}
+      >
+        ★
+      </span>
+    ));
   };
+
 
   // Calculate summary statistics
   const totalManufacturers = manufacturers.length;

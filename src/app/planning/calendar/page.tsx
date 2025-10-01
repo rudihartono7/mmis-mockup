@@ -135,7 +135,7 @@ function WorkCalendars() {
 
   const daysInMonth = getDaysInMonth(currentDate);
   const firstDay = getFirstDayOfMonth(currentDate);
-  const days = [];
+  const days: React.ReactElement[] = [];
 
   // Add empty cells for days before the first day of the month
   for (let i = 0; i < firstDay; i++) {
